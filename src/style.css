@@ -946,14 +946,14 @@ code {
 }
 
 /* Front page: no "On this page" column, so the content can be wider. The
-   description scales with the column so it stays on one line, and the frames
-   fit preview.png at its native 800px (frame padding + border = 14px). */
+   description scales with the column so it stays on one line. The frames are
+   capped at 720px, about the size preview.png had on the old Mintlify site. */
 .page-index .layout { grid-template-columns: 272px minmax(0, 1fr); }
 .page-index .toc { display: none; }
 .page-index .content { max-width: 960px; margin: 0; }
 .page-index .page-header { container-type: inline-size; }
 .page-index .description { font-size: max(12px, min(1.125rem, 2.1cqi)); }
-.page-index .frame, .page-index .pager { max-width: 814px; }
+.page-index .frame, .page-index .pager { max-width: 720px; }
 
 @media (max-width: 1240px) {
     .page-index .layout { grid-template-columns: 256px minmax(0, 1fr); }
