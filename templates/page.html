@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{ head }}
+</head>
+<body class="page-{{ name }}">
+<a class="skip-link" href="#main">Skip to content</a>
+{{ header }}
+<div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation">
+{{ sidebar }}
+    </nav>
+    <div class="backdrop" hidden></div>
+    <main id="main" class="content" tabindex="-1">
+        <article>
+            <header class="page-header">
+                {{ eyebrow }}
+                <h1>{{ title }}</h1>
+                {{ description_html }}
+            </header>
+            <div class="body">
+{{ content }}
+            </div>
+        </article>
+        {{ pager }}
+    </main>
+    <aside class="toc" aria-label="On this page">
+        {{ toc }}
+    </aside>
+</div>
+{{ search }}
+</body>
+</html>

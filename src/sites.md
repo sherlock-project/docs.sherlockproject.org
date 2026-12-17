@@ -1,7 +1,7 @@
 ---
 title: 'List of supported sites'
+icon: globe
 sidebarTitle: 'Supported sites'
-icon: 'globe'
 description: 'Sherlock currently supports **400+** sites'
 ---
 

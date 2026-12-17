@@ -1,19 +1,18 @@
 ---
 title: 'How to contribute'
-icon: "people-group" 
-description: 'Join over **200+** contributers to improve Sherlock. Each and every contribution is greatly valued!'
-'og:title': 'How to contribute - Sherlock Project'
+icon: users
+description: 'Join over **200+** contributors to improve Sherlock. Each and every contribution is greatly valued!'
 ---
 
 <a href="https://github.com/sherlock-project/sherlock/graphs/contributors">
-  <img src="https://contrib.rocks/image?&columns=25&max=10000&&repo=sherlock-project/sherlock" noZoom />
+  <img src="https://contrib.rocks/image?&columns=25&max=10000&&repo=sherlock-project/sherlock" alt="Sherlock contributors" width="1696" height="744">
 </a>
 
 ## Adding targets
 
 Please look at the [adding sites](/adding-sites) page to understand the issues.
 
-All new sites that are added to Sherlock need to have an existing (already claimed) username included in their definition. The linked Wiki page describes this in more detail. This inclusion allows us to run unit tests and prevent regression.
+All new sites that are added to Sherlock need to have an existing (already claimed) username included in their definition. The [adding sites](/adding-sites) page describes this in more detail. This inclusion allows us to run unit tests and prevent regression.
 
 Contributors are *required* to test any new sites for both false positives and false negatives. Contributors are *encouraged* to run unit tests as well.
 
@@ -28,15 +27,15 @@ If a site has *occasional* performance problems, but is otherwise accurate, it m
 
 Likely our biggest backlog. If you can propose a functional query that complies with [Adding sites](/adding-sites) that would shrink our [removed sites list][file_removed_md], that would be greatly appreciated.
 
-## Adding New Functionality
+## Adding new functionality
 
-Contributors that would like to add a feature to Sherlock should open an new [issue][issues_new], proposing their idea. Indicate that you would like to make a Pull Request for said feature.
+Contributors that would like to add a feature to Sherlock should open a new [issue][issues_new], proposing their idea. Indicate that you would like to make a Pull Request for said feature.
 
 Creating an Issue prior to opening a PR helps with tracking, discussions, and avoids hurt feelings if for whatever reason we don't feel that a feature is compatible with the project.
 
 Please ensure that the content on your branch passes all tests before submitting a pull request.
 
-## Coverage and Unit Tests
+## Coverage and unit tests
 
 Thank you for contributing to Sherlock!
 
@@ -50,7 +49,7 @@ Sherlock.  This invocation hides the progress text that Sherlock normally
 outputs, and instead shows the verbose output of the tests.
 
 ```console
-# Assumes current working directory is respository root
+# Assumes current working directory is repository root
 $ python3 -m unittest tests.all --verbose
 ```
 
@@ -61,9 +60,8 @@ If some sites are failing due to connection problems (site is down, in maintenan
 
 ## Coverage for new features
 
-Contributors that add new features are *encouraged* make an attempt at creating unit tests for them, as well. Not all contributions are suitable for unit tests, but when it's doable, it helps prevent regression.
+Contributors that add new features are *encouraged* to make an attempt at creating unit tests for them, as well. Not all contributions are suitable for unit tests, but when it's doable, it helps prevent regression.
 
 
-[wiki_new_sites]: https://github.com/sherlock-project/sherlock/wiki/Adding-Sites-To-Sherlock
 [file_removed_md]: https://github.com/sherlock-project/sherlock/blob/master/docs/removed-sites.md
 [issues_new]: https://github.com/sherlock-project/sherlock/issues/new/choose

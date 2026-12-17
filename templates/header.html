@@ -1,0 +1,27 @@
+<header class="topbar">
+    <div class="topbar-inner">
+        <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a class="wordmark" href="/">{{ site_name }}</a>
+        <button class="search-button" type="button" aria-label="Search the documentation" aria-haspopup="dialog">
+            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="search-placeholder">Search...</span>
+            <kbd class="search-shortcut">Ctrl K</kbd>
+        </button>
+        <div class="topbar-actions">
+            <a class="repo" href="{{ github_url }}" aria-label="{{ github_repo }} on GitHub, {{ stars }} stars">
+                {{ github_icon }}
+                <span class="repo-name">{{ github_repo }}</span>
+                <span class="stars" title="GitHub stars">
+                    <svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span class="stars-full" data-stars="{{ stars_count }}">{{ stars }}</span><span class="stars-compact">{{ stars_compact }}</span>
+                </span>
+            </a>
+            <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme">
+                <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+        </div>
+    </div>
+</header>

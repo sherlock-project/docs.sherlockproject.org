@@ -1,8 +1,6 @@
 ---
 title: 'Usage'
-icon: "gear"
-description: ''
-'og:title': 'Usage - Sherlock Project'
+icon: terminal
 ---
 
 Search for only one user:
@@ -10,7 +8,7 @@ Search for only one user:
 sherlock user123
 ```
 
-Search for multiples users:
+Search for multiple users:
 ```bash
 sherlock user1 user2 user3
 ```

@@ -1,17 +1,15 @@
 ---
 title: 'Adding sites'
-icon: "square-plus"
-description: ''
-'og:title': 'Adding sites - Sherlock Project'
+icon: square-plus
 ---
 
-## Site Analysis
+## Site analysis
 
 To add sites to Sherlock is relatively straight forward.  But, there is some background that will help
 you in your task.
 
 Sherlock relies on the site's designers providing a unique URL for a registered username.  To determine
-if a username is available, Sherlock queries that URL, and uses to response to understand if there is
+if a username is available, Sherlock queries that URL, and uses the response to understand if there is
 a claimed username already there.
 
 The [data.json](https://github.com/sherlock-project/sherlock/blob/master/sherlock_project/resources/data.json) file contains all of the
@@ -65,16 +63,17 @@ more detailed description of each entry.
 
   Optional field that defines a special URL which should be used to determine if a username is supported (this is normally an API call).  If this is not given, then **url** will be used to check for the existence of a username.  This field is useful if detecting the username using **url** is not reliable.  Note that only unauthenticated API calls are supported.
 
-## Detection Algorithms
+## Detection algorithms
 With the large variety of websites, there are many different ways that detection of the availability of a username can go off the rails.  So, it is important when a new site is added to configure the detection as robustly as possible.  Likewise, it is crucial that tests are written for the site so that we can understand if the detection starts failing for certain sites.
 
 There are three detection algorithms supported at the current time.
-### HTTP Status
-This is the most reliably detection method.  In this detection method, Sherlock does a request of the specific site URL which should exist if the desired username has been taken.  If the username is unclaimed, then the site returns an HTTP Status code (typically a [404 Not Found](https://en.wikipedia.org/wiki/HTTP_404)).
+### HTTP status
+This is the most reliable detection method.  In this detection method, Sherlock does a request of the specific site URL which should exist if the desired username has been taken.  If the username is unclaimed, then the site returns an HTTP Status code (typically a [404 Not Found](https://en.wikipedia.org/wiki/HTTP_404)).
 
 This is by far the most reliable method to detect if a username is available or not.  Unfortunately, it is not supported by all sites.
 
 Here are some examples of what a site using this detection method would be configured:
+
 * Claimed:   https://buzzfeed.com/blue
 * Unclaimed: https://buzzfeed.com/noonewouldeverusethis77
 
@@ -89,12 +88,13 @@ Site JSON Data
   }
 ```
 
-### Error Message
+### Error message
 This is the least reliable detection method.  In this detection method, Sherlock does a request of the specific site URL which should exist if the desired username has been taken.  If the username is unclaimed, then the site does not return any discernible HTTP Status code.  Sites with this design will display some error message, or perhaps directly offer the user a chance to sign-up for the site.
 
 For this detection method, Sherlock looks for specific error text.  Since the error message might change with minor updates on the site, this mechanism is the most fragile.
 
 Here are some examples of what a site using this detection method would be configured:
+
 * Claimed:   https://blue.basecamphq.com
 * Unclaimed: https://noonewouldeverusethis7.basecamphq.com
 

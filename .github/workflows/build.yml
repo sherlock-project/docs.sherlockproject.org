@@ -1,0 +1,47 @@
+name: Build site
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes an older, still-running build pointless
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build
+        # The token only raises GitHub's API rate limit for the star count;
+        # it is used at build time and never written into the site.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python build.py
+
+      - name: Check the output
+        run: |
+          for f in index.html 404.html installation.html usage.html sites.html contribute.html adding-sites.html search.json sitemap.xml style.css main.js; do
+            test -s "site/$f" || { echo "::error::site/$f is missing or empty"; exit 1; }
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site/
+          retention-days: 14

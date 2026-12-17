@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherlock Project</title>
+    <meta name="description" content="Hunt down social media accounts by username across 400+ social networks">
+    <link rel="canonical" href="https://sherlockproject.xyz/">
+    <meta property="og:title" content="Sherlock Project">
+    <meta property="og:description" content="Hunt down social media accounts by username across 400+ social networks">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en">
+    <meta property="og:site_name" content="Sherlock Project">
+    <meta property="og:url" content="https://sherlockproject.xyz/">
+    <meta property="og:image" content="https://sherlockproject.xyz/images/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <script>
+        // Set the theme before the page is drawn, so it doesn't flash
+        try {
+            const theme = localStorage.getItem("theme");
+            document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        } catch (e) {}
+    </script>
+    <script src="/main.js" defer></script>
+</head>
+<body class="page-index">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+    <div class="topbar-inner">
+        <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a class="wordmark" href="/">Sherlock Project</a>
+        <button class="search-button" type="button" aria-label="Search the documentation" aria-haspopup="dialog">
+            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="search-placeholder">Search...</span>
+            <kbd class="search-shortcut">Ctrl K</kbd>
+        </button>
+        <div class="topbar-actions">
+            <a class="repo" href="https://github.com/sherlock-project/sherlock" aria-label="sherlock-project/sherlock on GitHub, 123,270 stars">
+                <svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                <span class="repo-name">sherlock-project/sherlock</span>
+                <span class="stars" title="GitHub stars">
+                    <svg class="icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <span class="stars-full" data-stars="123270">123,270</span><span class="stars-compact">123.3K</span>
+                </span>
+            </a>
+            <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark theme">
+                <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+        </div>
+    </div>
+</header>
+<div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Documentation">
+<div class="nav-group"><p class="nav-title">Get started</p><ul>
+<li><a href="/" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Overview</span></a></li>
+<li><a href="/installation"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>Installation</span></a></li>
+<li><a href="/usage"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg><span>Usage</span></a></li>
+<li><a href="/sites"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span>Supported sites</span></a></li>
+</ul></div>
+<div class="nav-group"><p class="nav-title">Contributing</p><ul>
+<li><a href="/contribute"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>How to contribute</span></a></li>
+<li><a href="/adding-sites"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span>Adding sites</span></a></li>
+</ul></div>
+    </nav>
+    <div class="backdrop" hidden></div>
+    <main id="main" class="content" tabindex="-1">
+        <article>
+            <header class="page-header">
+                
+                <h1>Sherlock</h1>
+                <p class="description">Hunt down social media accounts by username across <a href="/sites">400+ social networks</a></p>
+            </header>
+            <div class="body">
+<figure class="frame"><img src="/images/preview.png" alt="Sherlock searching for the username hackerman1337 in a terminal and listing the accounts it found" width="800" height="843"></figure>
+
+<figure class="frame"><a href="https://sponsors.sherlockproject.xyz/go/website-1"><img src="https://sponsors.sherlockproject.xyz/banner/website-1" alt="Sponsor of the Sherlock Project" width="2000" height="500"></a></figure>
+            </div>
+        </article>
+        
+    </main>
+    <aside class="toc" aria-label="On this page">
+        
+    </aside>
+</div>
+<dialog class="search-dialog" aria-label="Search">
+    <div class="search-box">
+        <div class="search-input-row">
+            <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" class="search-input" placeholder="Search the docs, e.g. docker or reddit" autocomplete="off" spellcheck="false" aria-label="Search" aria-controls="search-results" aria-autocomplete="list">
+            <kbd>Esc</kbd>
+        </div>
+        <ul id="search-results" class="search-results" role="listbox"></ul>
+        <p class="search-status" role="status"></p>
+    </div>
+</dialog>
+</body>
+</html>
