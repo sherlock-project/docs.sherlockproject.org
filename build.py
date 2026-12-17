@@ -45,7 +45,7 @@ SITE = ROOT / "site"
 TEMPLATES = ROOT / "templates"
 
 # Site settings
-SITE_URL = os.environ.get("SITE_URL", "https://sherlockproject.xyz").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://docs.sherlockproject.org").rstrip("/")
 SITE_NAME = "Sherlock Project"
 SITE_DESCRIPTION = "Hunt down social media accounts by username across 400+ social networks"
 GITHUB_REPO = "sherlock-project/sherlock"
