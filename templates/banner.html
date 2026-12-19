@@ -1,0 +1,15 @@
+<div class="banner" data-banner="something-new" role="region" aria-label="Announcement">
+    <p><strong>Something new is on its way</strong><span class="banner-when"> in Q1 2027</span></p>
+    <a href="https://sherlockproject.org/">Get notified<svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="banner-close" type="button" aria-label="Dismiss announcement">
+        <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+</div>
+<script>
+    // Remove a dismissed banner before the page is drawn, so it doesn't flash.
+    // For a new announcement, change data-banner and everyone sees it again.
+    try {
+        const banner = document.currentScript.previousElementSibling;
+        if (localStorage.getItem("dismissed-banner") === banner.dataset.banner) banner.remove();
+    } catch (e) {}
+</script>

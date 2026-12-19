@@ -141,7 +141,10 @@ $$(".code").forEach((block) => {
 // --- Mobile navigation ---------------------------------------------------------
 const menuToggle = $(".menu-toggle");
 const backdrop = $(".backdrop");
+// The menu starts below the top bar, which sits lower while the banner is in view
+const placeNav = () => root.style.setProperty("--nav-top", `${$(".topbar").getBoundingClientRect().bottom}px`);
 const setNav = (open) => {
+    if (open) placeNav();
     document.body.classList.toggle("nav-open", open);
     backdrop.hidden = !open;
     menuToggle.setAttribute("aria-expanded", open);
@@ -157,6 +160,15 @@ document.addEventListener("keydown", (e) => {
     }
 });
 matchMedia("(min-width: 901px)").addEventListener("change", (e) => e.matches && setNav(false));
+
+// --- Announcement banner --------------------------------------------------------
+// Remembered by its data-banner name, so a new announcement shows up again
+$(".banner-close")?.addEventListener("click", (e) => {
+    const banner = e.currentTarget.closest(".banner");
+    storage.set("dismissed-banner", banner.dataset.banner);
+    banner.remove();
+    if (document.body.classList.contains("nav-open")) placeNav();
+});
 
 // --- "On this page": highlight the section being read --------------------------
 const tocLinks = $$(".toc a");

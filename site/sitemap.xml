@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://sherlockproject.xyz/</loc></url>
-<url><loc>https://sherlockproject.xyz/installation</loc></url>
-<url><loc>https://sherlockproject.xyz/usage</loc></url>
-<url><loc>https://sherlockproject.xyz/sites</loc></url>
-<url><loc>https://sherlockproject.xyz/contribute</loc></url>
-<url><loc>https://sherlockproject.xyz/adding-sites</loc></url>
+<url><loc>https://docs.sherlockproject.org/</loc></url>
+<url><loc>https://docs.sherlockproject.org/installation</loc></url>
+<url><loc>https://docs.sherlockproject.org/usage</loc></url>
+<url><loc>https://docs.sherlockproject.org/sites</loc></url>
+<url><loc>https://docs.sherlockproject.org/contribute</loc></url>
+<url><loc>https://docs.sherlockproject.org/adding-sites</loc></url>
 </urlset>
