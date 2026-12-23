@@ -63,6 +63,16 @@ more detailed description of each entry.
 
   Optional field that defines a special URL which should be used to determine if a username is supported (this is normally an API call).  If this is not given, then **url** will be used to check for the existence of a username.  This field is useful if detecting the username using **url** is not reliable.  Note that only unauthenticated API calls are supported.
 
+- **request_method**
+
+  Optional field specifying the HTTP method used for the probe request (for example, `GET`, `POST`, `HEAD`, or `PUT`). Defaults to `HEAD` when `errorType` is `"status_code"`, or `GET` otherwise.
+- **request_payload**
+
+  Optional JSON payload sent with the request when querying an API endpoint that requires a request body (commonly used with `POST` requests).
+- **headers**
+
+  Optional dictionary of custom HTTP headers (such as `Accept-Language` or `Content-Type`) required for the endpoint to return a consistent response.
+
 ## Detection algorithms
 With the large variety of websites, there are many different ways that detection of the availability of a username can go off the rails.  So, it is important when a new site is added to configure the detection as robustly as possible.  Likewise, it is crucial that tests are written for the site so that we can understand if the detection starts failing for certain sites.
 
@@ -109,3 +119,19 @@ Site JSON Data
     "username_unclaimed": "noonewouldeverusethis7"
   }
 ```
+
+#### Response URL
+Some sites redirect unclaimed usernames to a generic page (such as a login page, age gate, or homepage) instead of returning a `404` status code. In this case, configure `"errorType": "response_url"` and set `errorUrl` to the redirect destination URL so Sherlock can detect when a profile does not exist.
+
+### SSR and client-rendered sites (Fetch/XHR API detection)
+Sherlock performs plain HTTP requests and does not execute JavaScript. For sites that rely on Server-Side Rendering (SSR) shells or client-side hydration, the initial HTML returned from the profile `url` may not contain any user-specific data.
+
+When HTML inspection fails to distinguish claimed and unclaimed usernames, look for an underlying internal API endpoint instead:
+
+1. Open the profile page in your browser and launch **Developer Tools** (`F12`).
+2. Switch to the **Network** tab and filter requests by **Fetch/XHR**.
+3. Refresh the page or trigger the username lookup to capture API requests returning JSON data.
+4. Identify an **unauthenticated** endpoint whose response clearly differs between a claimed username and an unclaimed username.
+5. Map that endpoint into `data.json` using `urlProbe` (and `request_method`, `request_payload`, or `headers` if required).
+
+> **Note:** Only unauthenticated public requests are supported. Do not rely on endpoints that require logins, CAPTCHAs, or anti-bot bypasses. Always verify both a claimed and an unclaimed test username locally to avoid false positives and false negatives.
